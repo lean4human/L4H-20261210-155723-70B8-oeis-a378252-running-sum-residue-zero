@@ -28,11 +28,11 @@
         "authors": [
           "Lechoslaw Ratajczak"
         ],
-        "locator": "OEIS A378252, COMMENTS, Lechoslaw Ratajczak’s contribution dated October 13, 2025, definition of b(i,j,t) and the first sentence beginning “Conjecture: if i and j are coprime”.",
+        "locator": "OEIS A378252, COMMENTS, Lechoslaw Ratajczak’s contribution dated October 13, 2025, definition of $b(i,j,t)$ and the first sentence beginning “Conjecture: if i and j are coprime”.",
         "path": "README.md",
         "prior_credit": "Lechoslaw Ratajczak posed the equivalence on 13 October 2025. Trureturing subsequently formalized both implications in D5.S1.Recurrence.Parity.RatajczakDoublingZero.exists_zero_iff_modulus_pow_two, with the running-sum recurrence as its hypothesis and with all natural-number indices. The fixed theorem applies to every coprime pair in the original positive range.",
-        "revision": "1c568a7e9948ba16cc340afbc0c4eed01fdf112b",
-        "sha256": "b273d6abf269357487eae81ef20d2d85228dfcad0ba9dea592a20fe665a312e6"
+        "revision": "fba20490cddc66babbc1e4d709a2abe2e650d2b6",
+        "sha256": "e29e1fafe6db60a075dd4b9761bf8ef5f255f9f14c9d40228ba48044c866db29"
       },
       "state": "preparing",
       "target_digest": "4b5019ba440aac2bcc0ebe2b06f0d076a073ae021ddcb91d9f5dd4254ebbdfd1"
