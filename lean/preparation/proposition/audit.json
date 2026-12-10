@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds include modulus one. The only coprime case with equal positive parameters is i and j both equal to one.",
+      "clause": "pair-domain",
+      "conclusion": "The power-of-two criterion applies to all pairs satisfying these bounds and coprimality.",
+      "definitions": "The start value is i, the modulus is j, and Nat.Coprime i j means their greatest common divisor is one.",
+      "dependencies": "This domain uses the natural-number order and coprimality in Mathlib. The recurrence is specified under these hypotheses.",
+      "hypotheses": "The source states i at least one and one at most j at most i. The conjecture also assumes that i and j are coprime.",
+      "nonvacuity": "The pair with i equal to three and j equal to two meets the positivity, order and coprimality conditions.",
+      "quantifiers": "The words for each quantify universally over both parameters, represented by the two natural-number binders in Lean.",
+      "scope_and_credit": "The parameter range comes from the recurrence definition and the coprimality premise comes from the first conjecture sentence in Ratajczak’s 13 October 2025 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum contributes zero at the first term. Modulus one makes that first remainder zero.",
+      "clause": "initial-term",
+      "conclusion": "At n equal to zero the sum vanishes and the formula gives b at index one as i reduced modulo j.",
+      "definitions": "The modulus is positive, so natural remainder gives the least nonnegative residue. Finset.range zero is empty.",
+      "dependencies": "The first term uses natural addition and remainder together with the Mathlib empty finset sum.",
+      "hypotheses": "The recurrence premise applies at n equal to zero under the source hypotheses on the parameter pair.",
+      "nonvacuity": "For start three and modulus two the recurrence starts at one, which is in the required residue range.",
+      "quantifiers": "The universal index n in Lean includes zero, giving the source term at positive index one.",
+      "scope_and_credit": "The initial value is written explicitly in Ratajczak’s recurrence definition in COMMENTS line 206.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the second term the sum has one summand, the first term. At the first term the sum is empty.",
+      "clause": "later-terms",
+      "conclusion": "The formula reduces the complete sum of the start value and all preceding terms modulo j, as in the source.",
+      "definitions": "For t equal to n plus one, Finset.range n gives k plus one from one through t minus one, exactly the preceding terms.",
+      "dependencies": "The target uses Finset.range and Finset.sum to implement the finite interval and natural remainder to implement mod.",
+      "hypotheses": "The recurrence equality is imposed at every positive index under the pair bounds and coprimality.",
+      "nonvacuity": "At each positive index the right side uses only earlier values, so finite recursion defines a sequence on these indices.",
+      "quantifiers": "Lean quantifies over each natural-valued sequence satisfying the recurrence for all natural n. The index n plus one represents positive t.",
+      "scope_and_credit": "The subsequent-term formula is part of the COMMENT definition at line 206. The proof obligation concerns the values at positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean t equal to zero gives the first term, and Lean m equal to zero admits modulus one. For that modulus the first term is zero.",
+      "clause": "zero-iff-power-of-two",
+      "conclusion": "A zero term implies that the modulus is a power of two, and a power-of-two modulus implies that a zero term occurs.",
+      "definitions": "A witness t in Lean denotes the source term at t plus one. The modulus on the right is two raised to a natural exponent.",
+      "dependencies": "The proposition uses natural arithmetic and the recurrence premise. The prior solution applies the fixed Trureturing theorem.",
+      "hypotheses": "Both implications use the same pair and sequence satisfying the domain, coprimality and recurrence assumptions.",
+      "nonvacuity": "At modulus one the first term and exponent zero witness both sides. For each admissible pair finite recursion supplies a sequence.",
+      "quantifiers": "After the universal assumptions, the two sides separately quantify existentially over a positive term index and a natural exponent.",
+      "scope_and_credit": "This is the first conjecture sentence of the dated Ratajczak comment. Its second sentence refers to a different conditional claim about record indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the modulus is one, the first remainder is zero and the power representation has exponent zero.",
+      "clause": "exponent-zero",
+      "conclusion": "The Lean right-hand side admits modulus one, as explicitly stated by the frozen mathematical reading.",
+      "definitions": "The zeroth power of two is one. Positive integers i with modulus one are in the admissible range.",
+      "dependencies": "This case uses natural exponentiation and remainder and the target recurrence at index one.",
+      "hypotheses": "The original ordered range and the coprimality assumption both permit modulus one.",
+      "nonvacuity": "The pair i equal to one and j equal to one is admissible, and the all-zero sequence satisfies its recurrence.",
+      "quantifiers": "The right side asserts existence of a natural exponent, whose domain includes zero.",
+      "scope_and_credit": "The exponent convention makes explicit the modulus-one case of Ratajczak’s original domain and biconditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "138086e3341f1df85f58a2439f3d4f97b705942e63b1cb0f9068d9fc53e6885a",
+  "repository": "lean4human/L4H-20261210-155723-70B8-oeis-a378252-running-sum-residue-zero",
+  "reviewer_operation": "site-review-ATh_fWAobYJHtcg8whKrr8BT4iDO5_8h4Ee1TysMATY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full conjecture from the first sentence of OEIS COMMENTS line 208, including the domain and full recurrence from line 206. The target states both directions for all admissible pairs, covers every positive term by n plus one and includes exponent zero. The prime-power conjecture and the second-sentence record-index implication have separate conclusions.",
+  "source_digest": "e29e1fafe6db60a075dd4b9761bf8ef5f255f9f14c9d40228ba48044c866db29",
+  "target_id": "proposition"
+}

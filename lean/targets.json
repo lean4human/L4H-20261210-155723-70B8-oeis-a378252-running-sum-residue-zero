@@ -24,6 +24,30 @@
           "value": "该猜想完整刻画模正整数的累加和递推何时出现零项，将递推行为与二的幂的整除性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first term uses the empty sum. Modulus one is admissible and makes the first term zero, with exponent zero on the right.",
+        "correspondence": {
+          "conclusion": "A term is zero at some positive index if and only if the modulus is two raised to some natural exponent, including exponent zero.",
+          "correspondence": "The Lean n plus one corresponds to the source positive index. Summands at k plus one over Finset.range n account for exactly the first n terms.",
+          "definitions": "Each term is the least nonnegative residue of the start value plus all strictly earlier terms. The first term has an empty sum.",
+          "hypotheses": "The target retains positivity, the bounds one at most j at most i, coprimality, and the recurrence premise at every positive index.",
+          "reviewer": "site-review-ATh_fWAobYJHtcg8whKrr8BT4iDO5_8h4Ee1TysMATY",
+          "scope": "The original conjecture concerns the residue sequence. The conjecture on the prime powers and the conditional assertion about record indices have their own conclusions.",
+          "source_statement": "OEIS A378252 COMMENTS gives the recurrence at line 206 and the zero-term conjecture in the first sentence on line 208 of the saved HTML."
+        },
+        "dependencies": "The proposition uses Mathlib natural arithmetic, coprimality and finite sums. Trureturing supplies the subsequent fixed proof.",
+        "domains": "Natural i and j satisfy the positive source range. The sequence is natural-valued and read at positive indices. Natural exponents include zero.",
+        "evidence": {
+          "audit_sha256": "98e0852d260a5998d83ca7de76bf20d078d69dcba3d45ec45b1b420b0df59c07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "138086e3341f1df85f58a2439f3d4f97b705942e63b1cb0f9068d9fc53e6885a"
+        },
+        "nonvacuity": "The right side at each index uses finitely many earlier indices, so it determines a sequence. Taking both parameters equal to one and every term zero gives an admissible instance.",
+        "preparer": "site-publication-fba20490cddc66babbc1e4d709a2abe2e650d2b6",
+        "reviewer": "site-review-ATh_fWAobYJHtcg8whKrr8BT4iDO5_8h4Ee1TysMATY",
+        "source_sha256": "e29e1fafe6db60a075dd4b9761bf8ef5f255f9f14c9d40228ba48044c866db29",
+        "target_digest": "4b5019ba440aac2bcc0ebe2b06f0d076a073ae021ddcb91d9f5dd4254ebbdfd1"
+      },
       "source": {
         "authors": [
           "Lechoslaw Ratajczak"
@@ -34,7 +58,7 @@
         "revision": "fba20490cddc66babbc1e4d709a2abe2e650d2b6",
         "sha256": "e29e1fafe6db60a075dd4b9761bf8ef5f255f9f14c9d40228ba48044c866db29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b5019ba440aac2bcc0ebe2b06f0d076a073ae021ddcb91d9f5dd4254ebbdfd1"
     }
   }
