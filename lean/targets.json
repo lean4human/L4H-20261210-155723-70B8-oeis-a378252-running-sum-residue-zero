@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155723-70B8-oeis-a378252-running-sum-residue-zero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pair of positive integers $i,j$ with $1\\le j\\le i$ and $\\gcd(i,j)=1$, define the sequence $b(i,j,t)$ for $t\\ge 1$ by\n$$b(i,j,1)=i\\bmod j,$$\n$$b(i,j,t)=\\left(i+\\sum_{k=1}^{t-1} b(i,j,k)\\right)\\bmod j\\quad(t\\ge 2).$$\nRatajczak conjectured that this sequence attains zero if and only if the modulus is a power of two. Is it true that for every such pair\n$$\\bigl(\\exists t\\ge 1,\\ b(i,j,t)=0\\bigr)\\iff\\bigl(\\exists m\\in\\mathbb{N}_0,\\ j=2^m\\bigr)?$$",
+          "title": "Ratajczak’s conjecture on zero terms of running-sum residues (OEIS A378252)",
+          "value": "The conjecture characterizes exactly when a running-sum recurrence modulo a positive integer reaches zero, linking the recurrence to divisibility by powers of two."
+        },
+        "zh": {
+          "statement": "任取满足 $1\\le j\\le i$ 且 $\\gcd(i,j)=1$ 的正整数 $i,j$，对 $t\\ge 1$ 定义递推数列 $b(i,j,t)$\n$$b(i,j,1)=i\\bmod j,$$\n$$b(i,j,t)=\\left(i+\\sum_{k=1}^{t-1}b(i,j,k)\\right)\\bmod j\\quad(t\\ge 2).$$\nRatajczak 猜想该数列存在零项当且仅当模数为二的幂。对于所有这样的整数对，下列等价关系是否成立？\n$$\\bigl(\\exists t\\ge 1,\\ b(i,j,t)=0\\bigr)\\iff\\bigl(\\exists m\\in\\mathbb{N}_0,\\ j=2^m\\bigr)$$",
+          "title": "Ratajczak 关于累加和取余数列出现零项的猜想（OEIS A378252）",
+          "value": "该猜想完整刻画模正整数的累加和递推何时出现零项，将递推行为与二的幂的整除性联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lechoslaw Ratajczak"
+        ],
+        "locator": "OEIS A378252, COMMENTS, Lechoslaw Ratajczak’s contribution dated October 13, 2025, definition of b(i,j,t) and the first sentence beginning “Conjecture: if i and j are coprime”.",
+        "path": "README.md",
+        "prior_credit": "Lechoslaw Ratajczak posed the equivalence on 13 October 2025. Trureturing subsequently formalized both implications in D5.S1.Recurrence.Parity.RatajczakDoublingZero.exists_zero_iff_modulus_pow_two, with the running-sum recurrence as its hypothesis and with all natural-number indices. The fixed theorem applies to every coprime pair in the original positive range.",
+        "revision": "1c568a7e9948ba16cc340afbc0c4eed01fdf112b",
+        "sha256": "b273d6abf269357487eae81ef20d2d85228dfcad0ba9dea592a20fe665a312e6"
+      },
+      "state": "preparing",
+      "target_digest": "4b5019ba440aac2bcc0ebe2b06f0d076a073ae021ddcb91d9f5dd4254ebbdfd1"
+    }
+  }
 }
